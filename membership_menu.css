@@ -1,0 +1,513 @@
+/* =========================
+   RESET & GLOBAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(135deg, #1B7EA1, #145f7a);
+  color: white;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* =========================
+   CATEGORY NAV (SCROLL)
+========================= */
+.category-nav {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  overflow-x: auto;
+  background: #ffffff;
+  border-bottom: 1px solid #ddd;
+}
+
+.category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.category-nav button {
+  flex-shrink: 0;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #e6e6e6;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.category-nav button:hover {
+  background: #d4d4d4;
+}
+
+.category-nav .active {
+  background: #F9C80E;
+  color: #000;
+  font-weight: 600;
+}
+
+/* =========================
+   MENU GRID
+========================= */
+.menu-container {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.menu-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.15s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.menu-card h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.menu-card p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #F9C80E;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.add-btn:hover {
+  background: #e6b800;
+}
+
+/* =========================
+   ORDER BOTTOM SHEET
+========================= */
+.order-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.2);
+  padding: 16px;
+  z-index: 20;
+  animation: slideUp 0.3s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.order-content h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.order-content textarea {
+  width: 100%;
+  height: 70px;
+  resize: none;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+.qty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 10px;
+}
+
+.qty button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  background: #1B7EA1;
+  color: white;
+  cursor: pointer;
+}
+
+.qty span {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#total {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.order-btn {
+  width: 100%;
+  padding: 14px;
+  background: #1B7EA1;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.order-btn:hover {
+  background: #155f7c;
+}
+
+/* =========================
+   TABLE NUMBER MODAL
+========================= */
+.table-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  padding: 20px;
+  z-index: 30;
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.25);
+  animation: slideUp 0.3s ease;
+}
+
+.table-box h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.table-box input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.table-box button {
+  width: 100%;
+  padding: 12px;
+  background: #1B7EA1;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* ====== GLOBAL ====== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Background Sandy Depths */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1B7EA1 0%, #F0E4C3 100%);
+}
+
+/* ====== AUTH CARD ====== */
+.auth-card {
+  width: 350px;
+  padding: 30px 28px;
+  background: #FAF8F2; /* Off-white soft */
+  border-radius: 20px;
+
+  /* Shadow soft elegan */
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.15);
+
+  text-align: center;
+}
+
+.auth-logo {
+  width: 90px;
+  margin-bottom: 10px;
+}
+
+/* Judul Sign In */
+.auth-card h2 {
+  color: #0F2C3F; /* Deep Sea Navy */
+  font-size: 26px;
+  margin-top: 5px;
+  margin-bottom: 0px;
+}
+
+/* Subtext */
+.auth-sub {
+  color: #4a4a4a;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* ====== FORM INPUT ====== */
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Biar input & button selalu center */
+}
+
+.auth-card input {
+  width: 90%; /* Tidak full 100%, biar lebih rapi */
+  max-width: 300px;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1px solid #d7d7d7;
+  font-size: 14px;
+  background: #ffffff;
+  transition: 0.2s;
+}
+
+.auth-card input:focus {
+  border-color: #1B7EA1;
+  box-shadow: 0 0 6px rgba(27, 126, 161, 0.25);
+  outline: none;
+}
+
+/* ====== BUTTON ====== */
+.btn {
+  width: 90px;     /* Tombol pendek */
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+
+  background: #F9C80E;
+  color: #0F2C3F;
+  transition: 0.15s;
+  text-align: center;
+
+  /* Center */
+  align-self: center;
+}
+
+/* Hover */
+.btn:hover {
+  background: #E0AE0D;
+}
+
+/* Active */
+.btn:active {
+  background: #C9990C;
+}
+
+.small-links,
+.guest-link {
+  font-size: 14px;      /* kembali normal seperti awal */
+  color: #333;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.small-links a,
+.guest-link a {
+  font-size: 14px;      /* biar link-nya ga ikut membesar */
+  color: #1B7EA1;
+  text-decoration: none;
+}
+
+.small-links a:hover,
+.guest-link a:hover {
+  text-decoration: underline;
+}
+
+
+/* ====== GLOBAL ====== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Background Sandy Depths */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1B7EA1 0%, #F0E4C3 100%);
+}
+
+/* ====== AUTH CARD ====== */
+.auth-card {
+  width: 350px;
+  padding: 30px 28px;
+  background: #FAF8F2; /* Off-white soft */
+  border-radius: 20px;
+
+  /* Shadow soft elegan */
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.15);
+
+  text-align: center;
+}
+
+.auth-logo {
+  width: 90px;
+  margin-bottom: 10px;
+}
+
+/* Judul Sign In */
+.auth-card h2 {
+  color: #0F2C3F; /* Deep Sea Navy */
+  font-size: 26px;
+  margin-top: 5px;
+  margin-bottom: 0px;
+}
+
+/* Subtext */
+.auth-sub {
+  color: #4a4a4a;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* ====== FORM INPUT ====== */
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Biar input & button selalu center */
+}
+
+.auth-card input {
+  width: 90%; /* Tidak full 100%, biar lebih rapi */
+  max-width: 300px;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1px solid #d7d7d7;
+  font-size: 14px;
+  background: #ffffff;
+  transition: 0.2s;
+}
+
+.auth-card input:focus {
+  border-color: #1B7EA1;
+  box-shadow: 0 0 6px rgba(27, 126, 161, 0.25);
+  outline: none;
+}
+
+/* ====== BUTTON ====== */
+.btn {
+  width: 90px;     /* Tombol pendek */
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+
+  background: #F9C80E;
+  color: #0F2C3F;
+  transition: 0.15s;
+  text-align: center;
+
+  /* Center */
+  align-self: center;
+}
+
+/* Hover */
+.btn:hover {
+  background: #E0AE0D;
+}
+
+/* Active */
+.btn:active {
+  background: #C9990C;
+}
+
+.small-links,
+.guest-link {
+  font-size: 14px;      /* kembali normal seperti awal */
+  color: #333;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.small-links a,
+.guest-link a {
+  font-size: 14px;      /* biar link-nya ga ikut membesar */
+  color: #1B7EA1;
+  text-decoration: none;
+}
+
+.small-links a:hover,
+.guest-link a:hover {
+  text-decoration: underline;
+}
+
+

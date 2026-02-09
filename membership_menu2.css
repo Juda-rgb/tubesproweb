@@ -1,0 +1,948 @@
+/* =========================
+   RESET & GLOBAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(
+    180deg,
+    #1B7EA1 0%,    
+    #7ED6DF 40%,    
+    #F0E4C3 100%   
+  );
+  color: #222;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.category-nav {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top : 0;
+  z-index: 100;
+}
+
+.category-nav button.active {
+  background: #F9C80E;
+  color: #1B7EA1;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(249,200,14,0.5);
+  transform: translateY(-1px);
+}
+
+.close-btn {
+  background:none; border:none;
+  font-size:18px; cursor:pointer;
+}
+
+.price { font-size:16px; font-weight:600; margin-bottom:12px; }
+.features { list-style:none; text-align:left; margin-bottom:16px; padding:0; }
+.features li { margin-bottom:6px; }
+.subscribe-btn {
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  background:#1B7EA1;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.qr { margin-top:16px; display:none; }
+.qr img { width:180px; }
+.success {
+  margin-top:12px;
+  color:green;
+  font-weight:bold;
+  display:none;
+}
+
+#total {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  color: #1B7EA1;
+}
+
+/* =========================
+   CATEGORY NAV (SCROLL)
+========================= */
+
+.category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.category-nav button {
+  flex-shrink: 0;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #e6e6e6;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.category-nav button:hover {
+  background: #d4d4d4;
+}
+
+.category-nav .active {
+  background: #F9C80E;
+  color: #000;
+  font-weight: 600;
+}
+
+/* =========================
+   MENU GRID
+========================= */
+.menu-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 1px 20px 1px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .menu-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.menu-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.menu-card h3 {
+  font-size: 16px;
+  margin: 8px 0 4px 0;
+}
+
+.menu-card p {
+  font-size: 14px;
+  color: #555;
+  margin: 4px 0;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: none;
+  background: #F9C80E;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   ORDER BOTTOM SHEET
+========================= */
+.order-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  background: white;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -6px 24px rgba(0,0,0,0.15);
+
+  padding: 20px;
+  z-index: 300;
+
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.order-sheet.show {
+  transform: translateY(0);
+}
+
+.order-sheet.hidden {
+  transform: translateY(100%);
+}
+
+.order-content {
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;              
+}
+
+.order-content h3 {
+  text-align: center;
+  color: #1B7EA1;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.order-content textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 12px 14px;
+
+  border-radius: 12px;
+  border: 2px solid #1B7EA1;
+
+  font-size: 14px;
+  resize: none;
+  outline: none;
+}
+
+.order-content textarea:focus {
+  border-color: #F9C80E;
+  box-shadow: 0 0 0 4px rgba(249, 200, 14, 0.35);
+}
+
+.qty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.qty button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+
+  background: #F9C80E;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qty button:hover {
+  background: #e6b800;
+}
+
+.qty span {
+  font-size: 20px;
+  font-weight: 700;
+  min-width: 32px;
+  text-align: center;
+}
+
+#total {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1B7EA1;
+}
+
+.order-btn {
+  width: 100%;
+  padding: 16px;
+
+  background: #1B7EA1;
+  color: white;
+
+  border: none;
+  border-radius: 14px;
+
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.order-btn:hover {
+  background: #155f7c;
+}
+
+.order-btn:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   TABLE NUMBER MODAL
+   (MUNCUL OTOMATIS)
+========================= */
+.table-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #F0E4C3 100%
+  );
+  border-radius: 26px 26px 0 0;
+  padding: 26px 22px;
+  z-index: 300;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.35);
+  animation: slideUp 0.3s ease;
+}
+
+.table-box h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #145f7a;
+  margin-bottom: 16px;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.table-box input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid #1B7EA1;
+  font-size: 15px;
+  background: rgba(255,255,255,0.9);
+  margin-bottom: 18px;
+}
+
+.table-box input:focus {
+  outline: none;
+  border-color: #F9C80E;
+  box-shadow: 0 0 0 3px rgba(249,200,14,0.35);
+}
+
+.table-box button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(
+    135deg,
+    #F9C80E,
+    #e6b800
+  );
+  color: #145f7a;
+  border: none;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+}
+
+.table-box button:hover {
+  transform: scale(1.01);
+}
+
+/* =========================
+   CHECKOUT BAR (REDESIGN)
+========================= */
+.checkout-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 920px;
+
+  background: linear-gradient(135deg, #1B7EA1, #145f7a);
+  color: white;
+
+  padding: 16px 18px;
+  border-radius: 20px;
+
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  z-index: 200;
+}
+
+.checkout-bar.hide {
+  display: none;
+}
+
+.checkout-bar.show {
+  display: flex;
+}
+
+/* LEFT SIDE */
+.checkout-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  max-height: 72px;      
+  overflow-y: auto;
+  padding-right: 6px; 
+  
+.checkout-info::-webkit-scrollbar {
+  width: 6px;
+}
+
+.checkout-info::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.4);
+  border-radius: 10px;
+}
+
+.checkout-info::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+}
+
+/* ITEM */
+.cart-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 6px;
+  align-items: center;
+
+  background: rgba(255,255,255,0.12);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.cart-row span {
+  line-height: 1.3;
+}
+
+/* QTY */
+.cart-qty {
+  width: 42px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  outline: none;         
+  box-shadow: none;      
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  background: rgba(255,255,255,0.8);
+  color: #145f7a;
+}
+
+/* NOTE */
+.cart-note {
+  width: 90px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  font-size: 12px;
+  padding: 0 6px;
+  background: rgba(255,255,255,0.8);
+}
+
+.cart-qty:focus,
+.cart-note:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* REMOVE */
+.cart-remove {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cart-remove:hover {
+  background: #ff4d4d;
+}
+
+/* TABLE INFO */
+.checkout-info small {
+  opacity: 0.85;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* RIGHT SIDE */
+.checkout-btn {
+  background: linear-gradient(135deg, #F9C80E, #e6b800);
+  color: #145f7a;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  transition: transform 0.2s ease;
+}
+
+.checkout-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   MEMBERSHIP MODAL
+========================= */
+.membership {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+.card {
+  width: 340px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  animation: pop 0.25s ease;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.features {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 16px;
+  padding: 0;
+}
+
+.features li {
+  margin-bottom: 6px;
+}
+
+.subscribe-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: #1B7EA1;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.subscribe-btn:hover {
+  background: #155f7c;
+}
+
+.qr {
+  margin-top: 16px;
+  display: none;
+}
+
+.qr img {
+  width: 180px;
+}
+
+.success {
+  margin-top: 12px;
+  color: green;
+  font-weight: bold;
+  display: none;
+}
+
+.table-modal.hidden {
+  display: none;
+}
+
+.menu-card {
+  background: rgba(255,255,255,0.92);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.7);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:
+    0 14px 30px rgba(0,0,0,0.18);
+}
+
+.membership .card-body {
+  padding: 18px;
+  text-align: center;
+}
+
+.menu-card .card-body{
+  padding: 18px;
+  text-align: center;
+}
+
+.menu-section {
+  margin-bottom: 5px; /* jarak antar kategori */
+}
+
+/* =========================
+   PAYMENT POPUP
+========================= */
+.payment-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.payment-popup.show {
+  display: flex;
+}
+
+.payment-card {
+  background: linear-gradient(180deg, #ffffff, #f9f9f9);
+  width: 340px;
+  padding: 24px 20px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  animation: pop 0.3s ease;
+}
+
+.payment-card h3 {
+  margin-bottom: 18px;
+  color: #1B7EA1;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pay-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  background: #f2f2f2;
+  color: #222;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.pay-btn img {
+  width: 34px;
+  height: 34px;
+}
+
+.pay-btn.qris {
+  background: linear-gradient(180deg, #ffffff, lightgray);
+}
+
+.pay-btn.qris:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(20, 95, 122, 0.45);
+}
+
+.pay-btn.ewallet {
+  background: linear-gradient(180deg, #ffffff, lightgray);
+  color: black;
+}
+
+.pay-btn.ewallet:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 10px 20px rgba(20, 95, 122, 0.45);
+}
+
+.close-pay {
+  margin-top: 18px;
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close-pay:hover {
+  color: #555;
+  text-decoration: underline;
+}
+
+/* =========================
+   RESTO INFO CARD
+========================= */
+/* =========================
+   RESTO CARD (FULL WIDTH)
+========================= */
+.resto-card {
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    #1B7EA1 50%,
+    #145f7a 100%
+  );
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  position: relative;
+  border-bottom: 4px solid #F9C80E;
+}
+
+.resto-card-inner {
+  max-width: 900px;
+  margin: auto;
+  padding: 32px 20px;
+  text-align: center;
+ 
+}
+
+.resto-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-shadow:
+    0 3px 0 rgba(0,0,0,0.25),
+    0 6px 12px rgba(0,0,0,0.3);
+}
+
+.resto-time {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color:rgba(255,255,255,0.85);
+}
+
+.table-box-display {
+  margin: 18px auto 0;
+  padding: 14px;
+  max-width: 320px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #F9C80E,
+    #F0E4C3
+  );
+  font-size: 18px;
+  font-weight: 800;
+  color: #145f7a;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.6);
+}
+
+.table-box-display span {
+  color: #145f7a;
+  font-size: 20px;
+}
+
+/* ===============================
+   MENU HABIS (DISABLED)
+================================ */
+.menu-disabled {
+  opacity: 0.45;
+  filter: grayscale(100%);
+  position: relative;
+  pointer-events: none;
+}
+
+.menu-disabled img {
+  filter: brightness(0.6);
+}
+
+.menu-disabled .stock-label {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #000;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.add-btn.disabled {
+  background: #444 !important;
+  cursor: not-allowed;
+}
+/* =========================
+   TOP BAR
+========================= */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 18px;
+
+  background: linear-gradient(
+    180deg,
+    #ffe066 0%,
+    #ffd43b 100%
+  );
+
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   LEFT
+========================= */
+.menu-search {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  width: 220px;
+
+  font-size: 14px;
+  background: #fff;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   RIGHT
+========================= */
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =========================
+   USER BADGE
+========================= */
+.user-badge {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-badge.guest {
+  background: #1b7ea1;
+  color: #fff;
+}
+
+/* =========================
+   AUTH BUTTONS
+========================= */
+.btn-auth {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+
+  transition: all 0.2s ease;
+}
+
+/* LOGIN */
+.btn-auth.login {
+  background: #fff;
+  color: #1b7ea1;
+}
+
+.btn-auth.login:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+/* REGISTER */
+.btn-auth.register {
+  background: #1b7ea1;
+  color: #fff;
+}
+
+.btn-auth.register:hover {
+  background: #145f7a;
+  transform: translateY(-1px);
+}
+
+/* LOGOUT */
+.btn-auth.logout {
+  background: #ff4d4f;
+  color: #fff;
+}
+
+.btn-auth.logout:hover {
+  background: #d9363e;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   GROUPING
+========================= */
+.auth-guest,
+.auth-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

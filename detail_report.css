@@ -1,0 +1,175 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(
+    180deg,
+    #1B7EA1 0%,
+    #7ED6DF 40%,
+    #F0E4C3 100%
+  );
+  color: #0F2C3F;
+}
+
+.container-fluid {
+  max-width: 1100px;
+  margin: auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* ================= HEADER ================= */
+.report-header {
+  background: rgba(255,255,255,0.9);
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(15,44,63,0.15);
+}
+
+.report-title h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.report-meta {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(15,44,63,0.7);
+}
+
+.report-type {
+  color: #1B7EA1;
+  font-weight: 700;
+}
+
+/* BACK BUTTON */
+.btn-back {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  background: #0F2C3F;
+  color: #ffffff;
+
+  padding: 0.75rem 1.6rem;   /* ⬅ BESAR DI SINI */
+  border-radius: 28px;
+
+  font-size: 0.95rem;        /* ⬅ FONT LEBIH BESAR */
+  font-weight: 700;
+
+  text-decoration: none;
+  letter-spacing: 0.03em;    /* ⬅ BIAR LEBIH “BUTTON” */
+
+  transition: all 0.3s ease;
+}
+
+
+.btn-back:hover {
+  background: #C97A40;
+  transform: translateY(-50%) translateX(-4px);
+}
+
+/* ================= CARD ================= */
+.card {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(15,44,63,0.15);
+}
+
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid rgba(15,44,63,0.1);
+  padding: 1.2rem 1.5rem;
+}
+
+.card-footer {
+  background: #fff;
+  border-top: 1px solid rgba(15,44,63,0.1);
+  padding: 1rem 1.5rem;
+}
+
+/* ================= TABLE ================= */
+.table thead th {
+  background: #1B7EA1;
+  color: #fff;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 1rem;
+  border: none;
+}
+
+.table tbody td {
+  padding: 1rem;
+  border-top: 1px solid rgba(15,44,63,0.08);
+}
+
+.table tbody tr:hover {
+  background: rgba(27,126,161,0.08);
+}
+
+/* CATATAN */
+.note-box {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: #F0E4C3;
+  border-left: 4px solid #C97A40;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+/* BADGE */
+.badge {
+  border-radius: 20px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.75rem;
+}
+
+.status-membership { background: #C97A40; color: #fff; }
+.status-member { background: #1B7EA1; color: #fff; }
+.status-guest { background: #FF8E72; color: #fff; }
+
+/* PRINT */
+@media print {
+  body { background: #fff !important; }
+  .btn-back { display: none !important; }
+  .card { box-shadow: none !important; }
+}
+/* ===============================
+   REPORT FOOTER
+================================ */
+.report-footer {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+/* BACK BUTTON (BOTTOM) */
+.btn-back-bottom {
+  display: inline-block;
+  padding: 0.65rem 1.6rem;
+  border-radius: 30px;
+
+  background: #1B7EA1;
+  color: #ffffff;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  box-shadow: 0 6px 16px rgba(27, 126, 161, 0.35);
+  transition: all 0.3s ease;
+}
+
+.btn-back-bottom:hover {
+  background: #C97A40;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(201, 122, 64, 0.4);
+}

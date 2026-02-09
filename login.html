@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Krusty Krab — Sign In</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alata&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+</style>
+</head>
+
+<body class="auth-page">
+
+<div class="auth-card">
+  <img src="krustykrablogo.png" alt="logo" class="auth-logo" />
+
+  <h2 style="font-family:'Alata'">Sign In</h2>
+  <p class="auth-sub" style="font-family:'Comic Neue'">
+    Selamat datang di Krusty Krab — order cepat & mudah!
+  </p>
+
+  <!-- STRUKTUR FORM ASLI -->
+  <form id="loginForm" onsubmit="return false;">
+    <input id="login-username" type="text" placeholder="Username" required />
+    <input id="login-password" type="password" placeholder="Password" required />
+    <button id="btnLogin" class="btn" style="font-family:'Alata'">
+      Sign In
+    </button>
+  </form>
+
+  <p class="small-links">
+    Belum punya akun? <a href="register.html">Sign Up</a>
+  </p>
+  <p class="guest-link">
+    Tidak mau buat akun? <a href="guest_login.php" id="guestBtn">Continue as a Guest</a>
+  </p>
+</div>
+
+<script>
+document.getElementById('btnLogin').addEventListener('click', function () {
+
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  fetch('login.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+
+    if (data.status !== 'success') {
+      alert(data.message);
+      return;
+    }
+
+    const role = data.user_status; // ⬅️ SATU-SATUNYA YANG DIPAKAI
+    const is_premium = data.is_premium
+
+    if (role === 'admin') {
+      window.location.href = 'admin_dashboard.php';
+    }
+    else if (role === 'kasir') {
+      window.location.href = 'kasir.php';
+    }
+    else if (role === 'dapur') {
+      window.location.href = 'dapur.php';
+    }
+    else if (role === 'supplier') {
+      window.location.href = 'supplier.php';
+    }
+    else if (role === 'guest') {
+      window.location.href = 'guest_menu.php'
+    }
+    else if (is_premium === 1) {
+      // guest & customer
+      window.location.href = 'membership_menu.php';
+    }
+    else if (is_premium === 0){
+      window.location.href = 'customer_menu.php';
+    }
+    else {
+      window.location.href = 'login.html';
+    }
+
+
+
+  })
+  .catch(() => alert('Server error'));
+});
+</script>
+
+
+</body>
+</html>
